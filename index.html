@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI背景移除工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-600 to-indigo-700 min-h-screen py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+            <h1 class="text-4xl font-bold text-center text-gray-800 mb-3">🎨 AI背景移除</h1>
+            <p class="text-center text-gray-600 mb-8">一键去除图片背景，快速生成透明图</p>
+
+            <div id="error" class="hidden mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600"></div>
+
+            <div id="uploadArea" class="border-4 border-dashed border-purple-300 rounded-2xl p-16 text-center hover:border-purple-500 hover:bg-purple-50 transition-all cursor-pointer">
+                <input type="file" id="fileInput" accept="image/*" class="hidden">
+                <label for="fileInput" class="cursor-pointer">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <p class="text-xl text-gray-700 mb-2">点击或拖拽图片到此处</p>
+                    <p class="text-sm text-gray-500">支持 JPG、PNG 格式</p>
+                </label>
+            </div>
+
+            <div id="loading" class="hidden text-center py-16">
+                <div class="inline-block w-16 h-16 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
+                <p class="mt-4 text-gray-600">正在处理中...</p>
+            </div>
+
+            <div id="result" class="hidden">
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 text-gray-700">原图</h3>
+                        <img id="originalImg" class="w-full rounded-xl shadow-lg">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-3 text-gray-700">去背景后</h3>
+                        <img id="resultImg" class="w-full rounded-xl shadow-lg" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZjBmMGYwIi8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmMGYwZjAiLz48L3N2Zz4=');">
+                    </div>
+                </div>
+                <div class="flex gap-4 justify-center">
+                    <button id="downloadBtn" class="px-8 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">下载图片</button>
+                    <button id="resetBtn" class="px-8 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">重新上传</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
